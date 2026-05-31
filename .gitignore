@@ -1,0 +1,46 @@
+# Go
+/gateway/bin/
+/gateway/gateway
+*.exe
+*.test
+*.out
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node / web
+node_modules/
+web/dist/
+.vite/
+*.local
+*.tsbuildinfo
+
+# Generated sample models (regenerated via samples/generate_malicious_model.py)
+samples/*.pkl
+samples/*.safetensors
+
+# Env / secrets
+.env
+*.env
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Source screen recordings (the exported docs/demo.gif is committed instead)
+*.mov
+*.mp4
+
+# AI assistant instructions (local only)
+CLAUDE.md
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

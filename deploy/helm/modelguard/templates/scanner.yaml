@@ -1,0 +1,25 @@
+# Stateless scanner workers. Scale with .Values.scanner.replicas.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: modelguard-scanner
+  labels:
+    app: scanner
+    {{- include "modelguard.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.scanner.replicas }}
+  selector:
+    matchLabels:
+      app: scanner
+  template:
+    metadata:
+      labels:
+        app: scanner
+    spec:
+      containers:
+        - name: scanner
+          image: "{{ .Values.images.scanner.repository }}:{{ .Values.images.scanner.tag }}"
+          imagePullPolicy: {{ .Values.images.pullPolicy }}
+          envFrom:
+            - configMapRef: { name: modelguard-config }
+            - secretRef: { name: modelguard-secrets }

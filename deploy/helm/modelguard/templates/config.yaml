@@ -1,0 +1,23 @@
+# Shared configuration and secrets for the data-plane services.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: modelguard-config
+  labels:
+    {{- include "modelguard.labels" . | nindent 4 }}
+data:
+  REDIS_ADDR: "modelguard-redis:6379"
+  QUEUE_KEY: "scan_jobs"
+  POSTGRES_USER: {{ .Values.postgres.user | quote }}
+  POSTGRES_DB: {{ .Values.postgres.db | quote }}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: modelguard-secrets
+  labels:
+    {{- include "modelguard.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  POSTGRES_PASSWORD: {{ .Values.postgres.password | quote }}
+  DATABASE_URL: {{ include "modelguard.databaseUrl" . | quote }}

@@ -1,0 +1,31 @@
+# Images are built locally and loaded into kind (see deploy/README.md).
+images:
+  gateway:
+    repository: modelguard/gateway
+    tag: dev
+  scanner:
+    repository: modelguard/scanner
+    tag: dev
+  web:
+    repository: modelguard/web
+    tag: dev
+  pullPolicy: IfNotPresent
+
+postgres:
+  image: postgres:16-alpine
+  user: modelguard
+  password: modelguard
+  db: modelguard
+
+redis:
+  image: redis:7-alpine
+
+gateway:
+  replicas: 1
+
+scanner:
+  replicas: 2          # stateless workers; scale horizontally
+
+web:
+  replicas: 1
+  nodePort: 30080      # mapped to localhost:8088 by deploy/kind.yaml

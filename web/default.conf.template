@@ -1,0 +1,26 @@
+# Rendered at container start by nginx's envsubst entrypoint.
+# ${GATEWAY_UPSTREAM} differs per environment:
+#   docker compose -> gateway:8080
+#   kubernetes      -> modelguard-gateway:8080
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Serve the SPA; fall back to index.html for client-side routing.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Proxy API calls to the gateway (same-origin from the browser's view).
+    location /scans {
+        proxy_pass http://${GATEWAY_UPSTREAM};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        client_max_body_size 100m;
+    }
+    location /healthz {
+        proxy_pass http://${GATEWAY_UPSTREAM};
+    }
+}

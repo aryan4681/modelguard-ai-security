@@ -1,0 +1,6 @@
+apiVersion: v2
+name: modelguard
+description: Malicious ML model scanner platform (gateway, scanner, web, Redis, Postgres)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
